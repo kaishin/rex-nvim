@@ -76,7 +76,7 @@ rex_nvim_send() {
   rex focus -s $target $meta[3] >/dev/null 2>&1
   # A Vim string literal: single quotes, with inner quotes doubled.
   expr="luaeval('require(\"rex-nvim\").open(_A[1], _A[2], _A[3])', ['${file//\'/\'\'}', $line, $col])"
-  out=$(with_timeout $REX_NVIM_SEND_TIMEOUT nvim --server $meta[4] --remote-expr $expr 2>&1)
+  out=$(with_timeout $REX_NVIM_SEND_TIMEOUT nvim --headless --server $meta[4] --remote-expr $expr 2>&1)
   rc=$?
   if (( rc == 142 )); then
     notify "nvim on ${meta[1]:t} is busy; ${file:t} opens elsewhere"

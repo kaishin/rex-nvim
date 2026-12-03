@@ -80,7 +80,7 @@ rex_nvim_find_in_session() {
 # whose socket was removed or belongs to nothing).
 rex_nvim_ping() {
   local out
-  out=$(with_timeout $REX_NVIM_SEND_TIMEOUT nvim --server $1 --remote-expr 1 2>/dev/null)
+  out=$(with_timeout $REX_NVIM_SEND_TIMEOUT nvim --headless --server $1 --remote-expr 1 2>/dev/null)
   case $? in
     0) [[ $out == 1 ]] ;;
     142) return 142 ;;
